@@ -94,3 +94,27 @@ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}
 </script>
 </body>
 </html>
+<script>
+send=async()=>{
+let q=input.value.trim();if(!q)return;
+add(q,'user');input.value='';
+history.push({role:'user',content:q});
+let t=add('Mikirin...','ai');
+t=t.querySelector('.bubble');
+let sys="Kamu CrazyQuickly AI, asisten santai. Jika user minta code HTML, tulis code dalam bahasa Inggris, penjelasan bahasa Indonesia santai.";
+for(let i=0;i<3;i++){
+try{
+let r=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:[{role:"system",content:sys},...history]})});
+if(!r.ok)throw 0;
+let j=await r.json();
+let a=j.choices[0].message.content;
+history.push({role:'assistant',content:a});
+t.innerHTML=format(a);return;
+}catch(e){
+t.textContent="Lagi limit, nyoba lagi... ("+(i+1)+"/3)";
+await new Promise(s=>setTimeout(s,4000));
+}
+}
+t.textContent="Masih limit bray, tunggu 10 detik coba lagi ya.";
+};
+</script>
