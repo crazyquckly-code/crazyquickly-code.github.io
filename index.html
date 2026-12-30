@@ -118,3 +118,24 @@ await new Promise(s=>setTimeout(s,4000));
 t.textContent="Masih limit bray, tunggu 10 detik coba lagi ya.";
 };
 </script>
+<script>
+send=async()=>{
+let q=input.value.trim();if(!q)return;
+add(q,'user');input.value='';
+let t=add('Mikirin...','ai');
+t=t.querySelector('.bubble');
+let p="Kamu CrazyQuickly AI santai. Code HTML bahasa Inggris, penjelasan Indonesia. User: "+q;
+for(let i=0;i<3;i++){
+try{
+let r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(p)+"?model=openai-fast");
+if(!r.ok)throw 0;
+let a=await r.text();
+t.innerHTML=format(a);return;
+}catch(e){
+t.textContent="Limit, gas lagi... ("+(i+1)+"/3)";
+await new Promise(s=>setTimeout(s,1000));
+}
+}
+t.textContent="Masih limit bray, coba lagi ya.";
+};
+</script>
