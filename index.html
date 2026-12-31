@@ -127,9 +127,10 @@ t=t.querySelector('.bubble');
 let p="Kamu CrazyQuickly AI santai. Code HTML bahasa Inggris, penjelasan Indonesia. User: "+q;
 for(let i=0;i<3;i++){
 try{
-let r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(p)+"?model=openai-fast");
+let r=await fetch("https://crazy-proxy.rafa66642p.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:p}]})});
 if(!r.ok)throw 0;
-let a=await r.text();
+let j=await r.json();
+let a=j.choices[0].message.content;
 t.innerHTML=format(a);return;
 }catch(e){
 t.textContent="Limit, gas lagi... ("+(i+1)+"/3)";
