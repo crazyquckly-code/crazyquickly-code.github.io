@@ -124,7 +124,7 @@ let q=input.value.trim();if(!q)return;
 add(q,'user');input.value='';
 let t=add('Mikirin...','ai');
 t=t.querySelector('.bubble');
-let p="Kamu CrazyQuickly AI santai. Code HTML bahasa Inggris, penjelasan Indonesia. User: "+q;
+let p="Kamu CrazyQuickly AI santai. JANGAN kasih code kalau user tidak minta code. Kalau user menyapa, balas sapaan singkat saja.. User: "+q;
 for(let i=0;i<3;i++){
 try{
 let r=await fetch("https://crazy-proxy.rafa66642p.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:p}]})});
