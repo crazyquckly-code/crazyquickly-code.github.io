@@ -101,7 +101,7 @@ add(q,'user');input.value='';
 history.push({role:'user',content:q});
 let t=add('Mikirin...','ai');
 t=t.querySelector('.bubble');
-let sys="Kamu CrazyQuickly AI, asisten santai. Jika user minta code HTML, tulis code dalam bahasa Inggris, penjelasan bahasa Indonesia santai.";
+let sys="Kamu CrazyQuickly AI, asisten santai. Jika user minta code HTML, tulis code dalam bahasa Inggris, penjelasan bahasa Indonesia santai. JANGAN kasih code kalau user tidak minta code.";
 for(let i=0;i<3;i++){
 try{
 let r=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:[{role:"system",content:sys},...history]})});
